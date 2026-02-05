@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# RealmQuran - Realm Database Browser
+
+A Next.js application for browsing and exploring Realm databases locally.
+
+## Features
+
+- Connect to local Realm database files
+- Browse all collections in the database
+- View collection data in a table format
+- Simple, clean UI with dark mode support
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+ installed
+- A Realm database file (`.realm` extension)
+
+### Installation
+
+The project is already set up with all dependencies. If you need to reinstall:
+
+```bash
+npm install
+```
+
+### Running the Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Usage
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Bundled Database (Recommended)**: Place your `quran.realm` file at `data/quran.realm` in the project root. On app load, the UI will automatically connect and display collections and data. You can override by entering a custom path if desired.
 
-## Learn More
+2. **Browse Collections**: Once connected, you'll see a list of all collections in the database with their item counts
 
-To learn more about Next.js, take a look at the following resources:
+3. **View Data**: Click on any collection to view its data in a table format
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+realm-quran/
+├── app/
+│   ├── api/
+│   │   └── realm/
+│   │       ├── connect/route.ts    # API endpoint to connect to Realm DB
+│   │       └── collection/route.ts # API endpoint to fetch collection data
+│   ├── page.tsx                    # Main UI component
+│   ├── layout.tsx                  # Root layout
+│   └── globals.css                 # Global styles
+├── data/
+│   └── quran.realm                 # Place the database file here (not committed)
+├── package.json
+└── README.md
+```
 
-## Deploy on Vercel
+## Notes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- The Realm SDK is used in API routes (server-side) to access local database files
+- Make sure you have read permissions for the Realm database file you want to browse
+- The application uses an empty schema to read any Realm file, so it should work with most Realm databases
+- The app will default to `data/quran.realm` if no path is provided
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Technologies Used
+
+- Next.js 16 (App Router)
+- React 19
+- TypeScript
+- Tailwind CSS
+- Realm SDK
+
+## Development
+
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run start` - Start production server
+- `npm run lint` - Run ESLint
